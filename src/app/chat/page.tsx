@@ -1373,6 +1373,7 @@ export default function ChatPage() {
                 {(races.length ? races : Array.from({ length: 12 }, (_, i) => i + 1)).map(
                   (n) => {
                     const conf = Number(raceConfidence[String(n)] || 0);
+                    const selected = pickRace === n;
                     const tone =
                       conf >= 5
                         ? "conf5"
@@ -1385,7 +1386,8 @@ export default function ChatPage() {
                       <button
                         key={n}
                         type="button"
-                        className={`race-pick-btn ${tone} ${pickRace === n ? "active" : ""}`}
+                        className={`race-pick-btn ${tone} ${selected ? "active" : ""}`}
+                        aria-pressed={selected}
                         disabled={!pickStadium || predicting}
                         onClick={() => setPickRace(n)}
                       >
@@ -1396,6 +1398,16 @@ export default function ChatPage() {
                   },
                 )}
               </div>
+              {pickStadium && pickRace ? (
+                <p className="race-pick-selected">
+                  選択中: {stadiums.find((s) => s.id === pickStadium)?.name || `場${pickStadium}`}
+                  {pickRace}R
+                </p>
+              ) : (
+                <p className="note" style={{ marginTop: "0.45rem" }}>
+                  場を選んでからレースを押してください
+                </p>
+              )}
             </div>
             {targets.length > 0 ? (
               <div className="chat-honmei-targets">
