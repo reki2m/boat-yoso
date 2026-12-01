@@ -349,8 +349,39 @@ textarea {
 }
 
 .race-pick-btn.active {
-  transform: translateY(-1px);
-  box-shadow: 0 0 0 1px rgba(46, 230, 255, 0.35);
+  transform: translateY(-1px) scale(1.04);
+  border-color: #ffe08a !important;
+  color: #fff6d6 !important;
+  background:
+    linear-gradient(160deg, rgba(255, 208, 90, 0.38), rgba(255, 140, 40, 0.12) 55%),
+    rgba(28, 20, 6, 0.95) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 196, 80, 0.95),
+    0 0 18px rgba(255, 176, 32, 0.35);
+  z-index: 1;
+}
+
+.race-pick-btn.active::after {
+  content: "選択";
+  position: absolute;
+  top: 0.2rem;
+  right: 0.25rem;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1a1204;
+  background: #ffd27a;
+  border-radius: 3px;
+  padding: 0.05rem 0.22rem;
+  line-height: 1.2;
+}
+
+.race-pick-selected {
+  margin: 0.45rem 0 0;
+  color: #ffd27a;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
 }
 
 .race-pick-btn:disabled {
@@ -1246,8 +1277,20 @@ th {
 }
 
 .chat-race-chip.active {
-  border-color: rgba(255, 176, 32, 0.75);
-  background: rgba(255, 176, 32, 0.16);
+  border-color: rgba(255, 196, 80, 0.95);
+  background:
+    linear-gradient(135deg, rgba(255, 196, 80, 0.28), transparent 60%),
+    rgba(36, 24, 6, 0.92);
+  box-shadow:
+    0 0 0 2px rgba(255, 176, 32, 0.55),
+    0 0 16px rgba(255, 176, 32, 0.22);
+  color: #fff1c8;
+}
+
+.chat-race-chip.active .chat-race-chip-label::after {
+  content: " · 選択中";
+  color: #ffd27a;
+  font-weight: 800;
 }
 
 .chat-race-chip.skipped {
